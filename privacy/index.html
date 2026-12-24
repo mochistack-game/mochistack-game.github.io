@@ -29,22 +29,31 @@
     <article class="card">
       <img class="hero-img" src="/assets/img/mochi-cat.webp" alt="" width="120">
       <h1 class="center">개인정보처리방침</h1>
-      <p class="center muted">시행일: 2026년 12월 13일 (이전 버전: 2026년 12월 3일) · <a href="#en">English</a></p>
+      <p class="center muted">시행일: 2026년 12월 25일 (이전 버전: 2026년 12월 13일, 12월 3일) · <a href="#en">English</a></p>
       <p>MochiStack(이하 "개발자")은 모바일 게임 「모찌 스택(Mochi Stack)」(이하 "앱")에서 처리하는 정보와 그 이유를 알려 드립니다. 앱에는 회원 가입, 로그인, 광고, 결제가 없으며, 개발자는 게임을 하는 데 이름·이메일·전화번호를 받지 않습니다.</p>
 
       <h2 style="font-size:1.2rem">1. 처리하는 정보 한눈에 보기</h2>
       <ul>
         <li><b>플레이 통계</b>(2절): Google Firebase Analytics와 개발자의 Google BigQuery로 보냅니다. <b>처음에는 꺼져 있고</b>, 설정 &gt; "플레이 통계 보내기"를 켠 경우에만 보냅니다.</li>
-        <li><b>기기 안 저장</b>(6절): 진행, 코인, 노래 기록, 설정. 이용자 기기에만 있고 개발자에게 보내지 않습니다.</li>
+        <li><b>기기 안 저장</b>(6절): 진행, 코인, 노래 기록, 설정이 든 저장 파일. 이용자 기기에 저장되고, 저장 파일 자체는 개발자에게 보내지 않습니다. 다만 플레이 통계를 켜면 판 번호, 코인 잔액처럼 2절에 적은 값은 통계로 보냅니다.</li>
       </ul>
       <p>앱은 정확한 위치, 연락처 목록, 사진에 접근하지 않으며, 광고 ID에 접근하지 않습니다. 이메일로 문의하시면 답변을 위해 회신 주소와 문의 내용을 처리하고, 처리를 마친 날부터 1년이 지나면 지웁니다.</p>
 
       <h2 style="font-size:1.2rem">2. 플레이 통계 (Google Firebase Analytics, Google BigQuery)</h2>
       <ul>
         <li>목적: 난이도, 보상, 안정성을 다듬기 위해서입니다.</li>
-        <li>항목: 판 번호와 결과(클리어/실패, 걸린 시간, 놓은 횟수), 아이템·부활·꾸미기 사용과 꾸미기 미리보기·적용, 오늘의 노래·연못 기록, LP를 다시 들은 시간, 앱을 켜 둔 시간, 게임이 얼마나 부드럽게 도는지(평균 프레임, 끊김 비율, 메모리 사용량, 기기 모델·메모리 크기·그래픽 칩 이름), 기기 종류·OS 버전·앱 버전, IP 주소로 추정한 대략적인 지역(국가·시도·도시 수준. 정확한 위치는 받지 않습니다), 앱 설치마다 만들어지는 무작위 ID(Firebase 앱 인스턴스 ID)</li>
+        <li>항목:
+          <ul>
+            <li>플레이: 판 번호와 종류, 결과(클리어/실패, 목표에 다가간 정도, 별), 걸린 시간, 놓은 횟수, 시도 횟수, 가장 긴 콤보, 이어서 한 판인지, 완료한 손님 주문 수</li>
+            <li>코인·아이템·꾸미기: 아이템을 얻고 쓴 기록, 부활 방법, 테이블보 미리보기·구매·적용과 가격(미리 볼 때 이미 가졌는지, 살 수 있었는지 포함), 판을 끝낼 때 쓰던 테이블보와 코인 보너스율, 코인 잔액, 받은 선물의 종류와 그 판에서 실패한 횟수</li>
+            <li>노래·연못: 오늘의 노래를 이어 간 날수, 연못 놀이 결과와 받은 코인, 레코드 선반을 연 기록, 다시 들은 LP의 판 번호와 전체 길이, 들은 시간, 끝까지 들었는지</li>
+            <li>이용 시각: 위 기록이 생긴 날짜와 시각, 앱을 켜 둔 시간, 그동안 깬 판 수</li>
+            <li>성능: 평균 프레임과 목표 프레임, 끊김, 메모리 사용량, 기기 모델·메모리 크기·그래픽 칩 이름, 효과 줄이기 설정</li>
+            <li>Firebase가 자동으로 기록하는 정보: 앱의 첫 실행·실행(화면을 켜 둔 시간 포함)·업데이트·삭제와 데이터 초기화, OS 업데이트, 기기 종류·언어·시간대, OS 버전, 앱 버전, 앱을 설치한 스토어, IP 주소로 추정한 대략적인 지역(국가·시도 수준. 도시와 정확한 위치는 받지 않습니다), 앱 설치마다 만들어지는 무작위 ID(Firebase 앱 인스턴스 ID)</li>
+          </ul>
+        </li>
         <li>이 통계는 이름이나 연락처와 연결되지 않습니다. 다만 설치별 무작위 ID로 <b>같은 설치의 기록끼리는 연결됩니다.</b></li>
-        <li>켜기·끄기: 설정 &gt; "플레이 통계 보내기"는 처음에는 꺼져 있습니다. 켠 경우에만 보내고, 다시 끄면 그때부터 보내지 않습니다. 이 스위치는 플레이 통계에만 적용됩니다.</li>
+        <li>켜기·끄기: 설정 &gt; "플레이 통계 보내기"는 처음에는 꺼져 있습니다. 켠 경우에만 보내고, 다시 끄면 그때부터 보내지 않습니다. 이 선택은 기기마다 따로이며, 백업으로 기록을 옮긴 새 기기에서는 꺼진 상태로 시작합니다. 이 스위치는 플레이 통계에만 적용됩니다.</li>
         <li>개발자는 분석을 위해 Firebase 기록의 사본을 Google BigQuery로 매일 내보냅니다.</li>
       </ul>
 
@@ -52,7 +61,7 @@
       <p>개발자는 이용자의 정보를 판매하지 않습니다. Google LLC(Firebase Analytics, BigQuery)가 2절의 플레이 통계 분석을 위해 개발자를 대신해 처리합니다(<a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a>). 앱에는 광고, 결제, 오류 수집 서비스가 없습니다. 앞으로 이런 서비스를 도입하면 도입 전에 이 방침을 고쳐 알려 드립니다.</p>
 
       <h2 style="font-size:1.2rem">4. 개인정보의 국외 이전</h2>
-      <p>플레이 통계를 켠 경우에만 아래와 같이 이전됩니다. 통계를 끄면 이전되지 않으며, 꺼도 게임 이용에 지장이 없습니다.</p>
+      <p>플레이 통계를 켠 경우에만 아래와 같이 이전됩니다. 통계를 끄면 앱에서 새 플레이 통계를 보내지 않습니다. 이미 수집한 기록은 이후에도 일일 분석 사본에 포함될 수 있으며 5절에 따라 삭제됩니다. 통계를 꺼도 게임 이용에 지장이 없습니다.</p>
       <ul>
         <li><b>Google LLC · Firebase Analytics</b>: 미국 등 Google 데이터센터 소재국. 2절의 항목을 앱 이용 중 수시로 암호화 통신(TLS)으로 전송. 분석 목적. 보관은 5절.</li>
         <li><b>Google LLC · BigQuery</b>: 미국. Firebase에 모인 기록의 사본을 하루 한 번 개발자의 분석용 저장소로 내보냄. 분석 목적. 보관은 5절.</li>
@@ -61,18 +70,18 @@
 
       <h2 style="font-size:1.2rem">5. 보관 기간과 파기</h2>
       <ul>
-        <li>Firebase의 개별 이벤트 기록(설치 ID 포함): 2개월, Firebase 설정에 따라 자동 삭제</li>
+        <li>Firebase의 개별 이벤트 기록(설치 ID 포함): 보관 설정 2개월. 기간이 지난 기록은 Google의 월별 처리 때 자동 삭제되므로, 2개월보다 조금 늦게 지워질 수 있습니다.</li>
         <li>BigQuery 사본(개발자 분석용): 날짜별 표마다 만들어진 날부터 60일, 표 만료로 자동 삭제</li>
         <li>설치 ID가 없는 집계 숫자(예: 판별 클리어율): 서비스 운영 기간. 개인을 알아볼 수 없는 통계입니다.</li>
         <li>기기 안 저장 정보: 앱을 지우거나 앱 데이터를 지울 때까지</li>
       </ul>
       <p>개발자가 내려받는 분석 결과(표, 그래프)에는 설치 ID 같은 개별 기록을 남기지 않습니다.</p>
 
-      <h2 style="font-size:1.2rem">6. 기기 안에만 저장하는 정보</h2>
-      <p>진행한 판, 별, 코인, 아이템, 만든 노래 기록과 표지, 꾸미기, 설정은 이용자 기기 안에만 저장되고 개발자에게 보내지 않습니다. 앱을 삭제하면 함께 삭제됩니다. 기기의 Android 백업이 켜져 있으면 이용자 본인의 Google 계정 백업에 포함될 수 있습니다.</p>
+      <h2 style="font-size:1.2rem">6. 기기 안에 저장하는 정보</h2>
+      <p>진행한 판, 별, 코인, 아이템, 만든 노래 기록과 표지, 꾸미기, 설정이 든 저장 파일은 이용자 기기 안에 저장되고 개발자에게 보내지 않습니다. 플레이 통계를 켠 경우에 보내는 값은 2절에 적었습니다. 앱을 삭제하면 저장 파일도 함께 삭제됩니다. 기기의 Android 백업이 켜져 있으면 이용자 본인의 Google 계정 백업에 포함될 수 있습니다.</p>
 
       <h2 style="font-size:1.2rem">7. 이용자의 권리</h2>
-      <p>이용자는 자신의 정보에 대해 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다. 앱에는 계정이 없고 설치 ID를 앱에 표시하지 않아서, 개발자가 특정 이용자의 기록을 찾기 어렵습니다. 가장 확실한 방법은 설정에서 플레이 통계를 끄는 것입니다. 끄면 더 이상 보내지 않고, 이미 보낸 개별 기록은 5절의 기간이 지나면 자동으로 지워집니다. 문의는 9절 이메일로 보내 주시면 10일 안에 답하며, 늦어질 사유가 있으면 그 사유를 알려 드립니다.</p>
+      <p>이용자는 자신의 정보에 대해 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다. 앱에는 계정이 없고 설치 ID를 앱에 표시하지 않아서, 개발자가 특정 이용자의 기록을 찾기 어렵습니다. 가장 확실한 방법은 설정에서 플레이 통계를 끄는 것입니다. 끄면 더 이상 보내지 않고, 이미 보낸 개별 기록은 5절에 따라 자동으로 지워집니다. 문의는 9절 이메일로 보내 주시면 10일 안에 답하며, 늦어질 사유가 있으면 그 사유를 알려 드립니다.</p>
 
       <h2 style="font-size:1.2rem">8. 아동의 개인정보</h2>
       <p>앱은 아동을 주 대상으로 하지 않습니다(Google Play 대상 연령 13세 이상). 대한민국에서 만 14세 미만 아동의 개인정보를 처리하려면 법정대리인의 동의가 필요합니다. 앱은 만 14세 미만 아동의 정보를 알면서 처리하지 않으며, 알게 되면 지체 없이 지웁니다.</p>
@@ -97,26 +106,36 @@
       <ul>
         <li>2026년 12월 3일: 첫 게시</li>
         <li>2026년 12월 13일: 플레이 통계를 처음에 꺼 둠, 통계 설명(설치 ID, 대략적인 지역), BigQuery 사본, 새 측정 항목(LP 다시 듣기, 꾸미기 미리보기·적용), 국외 이전, 보관·파기, 권리 행사, 앱 안 링크 추가</li>
+        <li>2026년 12월 25일: 이미 보내고 있었지만 빠져 있던 통계 항목(코인 잔액, 이용한 날짜와 시각, 시도 횟수와 콤보, 손님 주문, 선물, 테이블보와 보너스율, 기기 언어와 시간대 등)을 적고, 저장 파일, 지역 수준(국가·시도), 통계를 끈 뒤의 처리, 보관 기간의 설명을 바로잡음. 통계 선택이 기기마다 따로라는 설명을 추가함. 이번 변경으로 앱이 새로 보내는 항목은 없음</li>
       </ul>
 
       <hr style="margin:2rem 0;border:none;border-top:1px dashed #e6d3c2">
       <h2 id="en" class="center">Privacy Policy (English)</h2>
-      <p class="center muted">Effective: December 13, 2026 (previous version: December 3, 2026)</p>
+      <p class="center muted">Effective: December 25, 2026 (previous versions: December 13 and December 3, 2026)</p>
       <p>MochiStack ("the developer") makes the mobile game Mochi Stack ("the app"). The app has no sign-up, login, ads or purchases, and the developer does not ask for your name, email or phone number to play.</p>
 
       <h3 style="font-size:1.05rem">1. At a glance</h3>
       <ul>
         <li><b>Play statistics</b> (section 2): sent to Google Firebase Analytics and the developer's Google BigQuery. <b>Off until you turn it on</b> in Settings &gt; "Send play stats".</li>
-        <li><b>Saved on your device</b> (section 6): progress, coins, song records, settings. Never sent to the developer.</li>
+        <li><b>Saved on your device</b> (section 6): a save file with progress, coins, song records and settings. The file itself is never sent to the developer. If you turn on play statistics, the values listed in section 2, such as the stage number and coin balance, are sent as statistics.</li>
       </ul>
       <p>The app does not access precise location, your contacts or photos, or your advertising ID. If you email us, we use your reply address and message to answer you and delete them one year after the request is closed.</p>
 
       <h3 style="font-size:1.05rem">2. Play statistics</h3>
       <ul>
         <li>Why: to tune difficulty, rewards and stability.</li>
-        <li>What: stage number and result (clear/fail, time, drops), use of items, revives and decorations, decoration previews and applies, Today's Song and pond records, time spent replaying records, time the app was open, how smoothly it runs (frame rate, stutter rate, memory use, device model, memory size, graphics chip), device type, OS version, app version, approximate region estimated from your IP address (country, region and city level; no precise location), and a random per-install ID (Firebase app instance ID).</li>
+        <li>What:
+          <ul>
+            <li>Play: stage number and type, result (clear/fail, how close you came to the goal, stars), time taken, drops, number of tries, longest combo, whether a stage was resumed, and customer orders completed</li>
+            <li>Coins, items and decorations: items received and used, how you revived, tablecloth previews, purchases and use with prices (for previews, whether you already owned it or could afford it), the tablecloth in use at the end of a stage and its coin bonus rate, coin balance, the kind of gifts received and how often that stage had been lost</li>
+            <li>Songs and pond: days in a row for Today's Song, pond results and coins earned, opening the record shelf, the stage number and full length of records replayed, how long you listened and whether you reached the end</li>
+            <li>When: the date and time of each of these records, how long the app was open, and stages cleared in that time</li>
+            <li>Performance: average and target frame rate, stutter, memory use, device model, memory size, graphics chip, and the reduce-effects setting</li>
+            <li>Recorded automatically by Firebase: first opening, opening (with time on screen), updating and removing the app, clearing its data, OS updates, device type, language and time zone, OS version, app version, the store the app was installed from, approximate region estimated from your IP address (country and region level; no city or precise location), and a random per-install ID (Firebase app instance ID)</li>
+          </ul>
+        </li>
         <li>These are not linked to your name or contact details, but <b>records from the same install are linked</b> by that random ID.</li>
-        <li>On/off: Settings &gt; "Send play stats" is off until you turn it on. We send play statistics only while it is on; once you turn it off, no more are sent. This switch only covers play statistics.</li>
+        <li>On/off: Settings &gt; "Send play stats" is off until you turn it on. We send play statistics only while it is on; once you turn it off, no more are sent. This choice belongs to each device: a new device starts with it off, even if your progress was restored from a backup. This switch only covers play statistics.</li>
         <li>The developer exports a daily copy of the Firebase records to Google BigQuery for analysis.</li>
       </ul>
 
@@ -124,7 +143,7 @@
       <p>We do not sell your information. Google LLC (Firebase Analytics, BigQuery) processes the play statistics in section 2 for analysis on the developer's behalf (<a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>). The app has no ads, purchases or crash-reporting services. If that changes, this policy will be updated before it does.</p>
 
       <h3 style="font-size:1.05rem">4. International transfers</h3>
-      <p>Only while play statistics are on. Turning them off stops the transfer and does not affect the game.</p>
+      <p>Information is transferred only if you turn on play statistics. Turning off play statistics stops the app from sending new play statistics. Previously collected records may still be included in daily exports and are deleted as described in section 5. Turning them off does not affect the game.</p>
       <ul>
         <li><b>Google LLC · Firebase Analytics</b>: the United States and other countries with Google data centers; the items in section 2, sent during play over encrypted connections (TLS); for analysis; kept as in section 5.</li>
         <li><b>Google LLC · BigQuery</b>: the United States; a daily copy of the Firebase records exported to the developer's analysis storage; for analysis; kept as in section 5.</li>
@@ -133,29 +152,32 @@
 
       <h3 style="font-size:1.05rem">5. Retention and deletion</h3>
       <ul>
-        <li>Individual Firebase event records (with install ID): 2 months, deleted automatically (Firebase setting)</li>
+        <li>Individual Firebase event records (with install ID): the retention setting is 2 months. Records past that age are deleted automatically in Google's monthly process, so this can happen a little later than 2 months.</li>
         <li>BigQuery copy (developer analysis): 60 days per daily table from when it is created, deleted by table expiry</li>
         <li>Totals without install IDs (e.g. clear rate per stage): for as long as we operate the service; not personal</li>
         <li>Data on your device: until you delete the app or clear its data</li>
       </ul>
+      <p>Analysis results the developer downloads (tables, charts) do not keep individual records such as install IDs.</p>
 
       <h3 style="font-size:1.05rem">6. Saved on your device</h3>
-      <p>Progress, stars, coins, items, song records, covers, decorations and settings stay on your device and are deleted with the app. If Android backup is on, your device may include them in your own Google account backup.</p>
+      <p>The save file with your progress, stars, coins, items, song records, covers, decorations and settings stays on your device and is not sent to the developer. What is sent while play statistics are on is listed in section 2. The save file is deleted with the app. If Android backup is on, your device may include it in your own Google account backup.</p>
 
       <h3 style="font-size:1.05rem">7. Your rights</h3>
-      <p>You can ask to access, correct, delete or stop the processing of your data. Because there are no accounts and the install ID is not shown in the app, we may not be able to find a specific person's records. The surest way is to turn off play statistics: nothing more is sent, and records already sent expire as in section 5. Email us (section 9) and we will answer within 10 days, or tell you why it will take longer.</p>
+      <p>You can ask to access, correct, delete or stop the processing of your data. Because there are no accounts and the install ID is not shown in the app, we may not be able to find a specific person's records. The surest way is to turn off play statistics: nothing more is sent, and records already sent are deleted as described in section 5. Email us (section 9) and we will answer within 10 days, or tell you why it will take longer.</p>
 
       <h3 style="font-size:1.05rem">8. Children</h3>
       <p>The app is not directed at children (Google Play target age 13+). In Korea, processing the data of children under 14 needs a legal guardian's consent; the app does not knowingly process their data and deletes it once known.</p>
 
       <h3 style="font-size:1.05rem">9. Security and contact</h3>
       <p>All transfers use TLS. Only the developer (one person) can access the analysis data. Privacy officer: the operator of MochiStack (independent developer) · <a href="mailto:hello.mochistack@gmail.com">hello.mochistack@gmail.com</a> · In the app: Settings &gt; Privacy Policy</p>
+      <p>The Korean version also lists the Korean agencies that handle privacy complaints (section 10).</p>
 
       <h3 style="font-size:1.05rem">10. Changes</h3>
       <p>Changes are posted on this page with their effective date. Changes that reduce your rights or add new data are posted at least 7 days before they take effect.</p>
       <ul>
         <li>December 3, 2026: first posted</li>
         <li>December 13, 2026: play statistics off by default; details on install ID and approximate region; BigQuery copy; new measurements (record replays, decoration previews and applies); international transfers; retention; rights; in-app link</li>
+        <li>December 25, 2026: added play statistics that were already being sent but were missing from this page (coin balance, date and time of play, number of tries and combos, customer orders, gifts, the tablecloth and its bonus rate, device language and time zone, and others); corrected the descriptions of the save file, the region level (country and region), what happens after statistics are turned off, and retention; explained that the statistics choice belongs to each device. This update does not add any new data collection.</li>
       </ul>
 </article>
   </div>
